@@ -32,6 +32,11 @@ body{margin:0;height:100%;height:100dvh;overflow:hidden;color:var(--ink,#a8845c)
 #sun{position:fixed;left:0;top:0;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 #sun:focus-visible{background:radial-gradient(circle,rgba(255,236,190,.24),rgba(255,236,190,0) 70%)}
 @media (hover:hover){#sun:hover{background:radial-gradient(circle,rgba(255,236,190,.24),rgba(255,236,190,0) 70%)}}
+/* every star is the way home too, each with a link of its own that draw() keeps on it while it shows:
+   small for a mouse, thumb-sized on a touch screen, and above the sound link, since stars sit inside its shape */
+#stars a{position:fixed;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse){#stars a{width:44px;height:44px;margin:-22px 0 0 -22px}}
+@media (hover:hover){#stars a:hover{background:radial-gradient(circle,rgba(239,228,207,.24),rgba(239,228,207,0) 70%)}}
 #field{display:flex;justify-content:center;align-items:baseline;max-width:30rem;margin:0 auto;padding:.4em .1em;border-bottom:1px solid var(--line,rgba(168,132,92,.25))}
 #field:focus-within{border-bottom-color:var(--line-on,rgba(168,132,92,.5))}
 /* the "!" in front of the box: DuckDuckGo while it is there, Google once it is deleted */
@@ -89,7 +94,7 @@ html[data-engine=ddg] #bang{display:block}
 // lit by Toronto's real sky right now, so it is never brighter than outside.
 // Every trip is also sealed to the site key right here and queued; a later visit wraps it
 // (NIP-59, with the relay's proof of work) for my relay, so only the site key can read the log.
-// Type /log to read it. Tap the sun or the moon, while it is up, to go home to ronishbhatt.com, and tap
+// Type /log to read it. Tap the sun, the moon or any star, while it shows, to go home to ronishbhatt.com, and tap
 // the sky under the sun's path for the day (drawn as dots while the sun is up) for the sound panel.
 (() => {
   // A window facing south from Toronto: east on the left, west on the right.
@@ -197,14 +202,20 @@ html[data-engine=ddg] #bang{display:block}
     const dot = (px, py, rr) => { g.beginPath(); g.arc(px, py, rr, 0, 7); g.fill(); };
     g.save(); g.beginPath(); g.rect(0, 0, w, base); g.clip(); // nothing shows below the horizon
 
-    // Stars fade in once civil twilight ends.
-    const dusk = clamp((-6 - s.alt) / 8);
-    if (dusk > 0) for (const [ra, dec, mag] of STARS) {
-      const p = place({ ra: ra * 15 * rad, dec: dec * rad }, d);
-      if (!inWindow(p)) continue;
-      const b = clamp((2.5 - mag) / 4, 0.15, 1);
-      g.fillStyle = css([239, 228, 207], dusk * (0.25 + 0.6 * b)); dot(x(p.az), y(p.alt), 0.5 + 1.2 * b);
-    }
+    // Stars fade in once civil twilight ends. Each one is the way home too, like the sun and the moon:
+    // a link of its own sits on every star above the horizon and bright enough to see, in percent of the
+    // same box the canvas fills.
+    const dusk = clamp((-6 - s.alt) / 8), lights = document.getElementById('stars');
+    if (lights && !lights.childElementCount) lights.append(...STARS.map(() =>
+      Object.assign(document.createElement('a'), { href: '/', tabIndex: -1, hidden: true, title: 'ronishbhatt.com' })));
+    STARS.forEach(([ra, dec, mag], i) => {
+      const p = dusk > 0 && place({ ra: ra * 15 * rad, dec: dec * rad }, d), up = p && inWindow(p), link = lights && lights.children[i];
+      const b = clamp((2.5 - mag) / 4, 0.15, 1), a = dusk * (0.25 + 0.6 * b);
+      if (up) { g.fillStyle = css([239, 228, 207], a); dot(x(p.az), y(p.alt), 0.5 + 1.2 * b); }
+      if (!link) return;
+      link.hidden = !(up && p.alt > 0 && a >= 0.1 && w > 0 && h > 0);
+      if (!link.hidden) { link.style.left = x(p.az) / w * 100 + '%'; link.style.top = y(p.alt) / h * 100 + '%'; }
+    });
 
     // The rest of today's daylight: a dot per quarter hour, a bigger one on each hour.
     if (s.alt > 0) for (let u = Math.ceil(t / 9e5) * 9e5; u < t + 864e5; u += 9e5) {
@@ -498,6 +509,7 @@ html[data-engine=ddg] #bang{display:block}
 <span id="fit" aria-hidden="true"></span>
 </form>
 <a id="arc" href="#sound" hidden aria-label="sound: Earthbell, Attention Sink and the aircraft overhead" title="sound"></a>
+<div id="stars" aria-hidden="true"></div>
 <a id="sun" href="/" hidden aria-label="ronishbhatt.com" title="ronishbhatt.com"></a>
 <a id="moon" href="/" hidden aria-label="ronishbhatt.com" title="ronishbhatt.com"></a>
 <section id="log" hidden aria-label="search log">
