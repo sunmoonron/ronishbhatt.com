@@ -10,10 +10,11 @@ mkdir -p .dev
   const sk = generateSecretKey(); console.log(JSON.stringify({ nsec: nsecEncode(sk), pub: getPublicKey(sk) }));" > ../.dev/key.json)
 PUB=$(node -pe 'require("./.dev/key.json").pub')
 rsync -a --delete --exclude 'projects/data' --exclude '*.pdf' --exclude 'demos/plant-a-thought.html' public/ .dev/public/
-sed -i '' -e "s/content=\"0bfcddd3[0-9a-f]*\"/content=\"$PUB\"/" \
+sed -i.orig -e "s/content=\"0bfcddd3[0-9a-f]*\"/content=\"$PUB\"/" \
   -e 's#content="wss://relay.ronishbhatt.com"#content="ws://127.0.0.1:7777"#' \
   -e 's#content="wss://purplerelay.com,wss://nos.lol,wss://relay.primal.net"#content="ws://127.0.0.1:7778"#' \
   -e "s#connect-src 'self' [^;]*;#connect-src 'self' ws://127.0.0.1:7777 ws://127.0.0.1:7778;#" .dev/public/index.html
+rm -f .dev/public/index.html.orig
 echo "dev site key: $(cat .dev/key.json)"
 trap 'kill 0' EXIT
 (cd tools && OWNER=$PUB PORT=7777 node dev-relay.mjs) &

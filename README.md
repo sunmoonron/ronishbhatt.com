@@ -24,9 +24,11 @@ Also in this repo: **NOSTR ORBIT**, a timechain view of any Nostr profile (`publ
 ```
 npm install
 tools/dev.sh          # http://localhost:8788, relays on :7777 and :7778
-./deploy.sh           # bake, then rsync public/ to the host
+./deploy.sh           # bake on the host (tools/box.sh), then rsync public/ to it
 npm run smoke         # against https://ronishbhatt.com; add a URL for a local bake, --e2e for a reply round trip
 ```
+
+`tools/box.sh dev`, `smoke`, `local`, `bake` or `node tools/<tool>.mjs` run the same tools on the host instead of this machine, inside the host's sandbox for build jobs, with the dev ports forwarded back over ssh.
 
 The relay write policy (proof-of-work tiers per event kind, gift-wrap limits) lives with the host configuration; a standalone copy is being extracted into [doorway](https://github.com/sunmoonron/doorway).
 
