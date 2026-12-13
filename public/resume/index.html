@@ -16,13 +16,13 @@ h1{font-size:1.6rem;margin:0 0 .15rem}h2{font:600 .68rem/1 var(--mono);letter-sp
 .skills{display:grid;grid-template-columns:8rem 1fr;gap:.25rem .7rem}.skills span:nth-child(odd){font:.7rem var(--mono);color:var(--mute);padding-top:.12rem}
 .pdf{float:right;font:.72rem var(--mono);border:1px solid var(--line);padding:.25rem .7rem;color:var(--accent);text-decoration:none}
 
-@media print{:root{color-scheme:light}.rb-bar,.pdf{display:none}html,body{background:#fff;color:#111}main{padding:0;max-width:none;font-size:9pt;line-height:1.3}h1{font-size:15pt}h2{color:#1a6d47;border-color:#ccc;margin:.46rem 0 .22rem;font-size:7.4pt}.row{margin-top:.24rem}h2,.row,.where{break-after:avoid}li{margin:.05rem 0}.sub,.where,.links,.row .when,.skills span:nth-child(odd){color:#555}.links a,a{color:#1a6d47}.links a{margin-right:.55rem}.where{font-size:9pt}.skills{gap:.1rem .6rem}}
+@media print{:root{color-scheme:light}.rb-bar,.pdf,.webonly{display:none}html,body{background:#fff;color:#111}main{padding:0;max-width:none;font-size:9pt;line-height:1.3}h1{font-size:15pt}h2{color:#1a6d47;border-color:#ccc;margin:.46rem 0 .22rem;font-size:7.4pt}.row{margin-top:.24rem}h2,.row,.where{break-after:avoid}li{margin:.05rem 0}.sub,.where,.links,.row .when,.skills span:nth-child(odd){color:#555}.links a,a{color:#1a6d47}.links a{margin-right:.55rem}.where{font-size:9pt}.skills{gap:.1rem .6rem}}
 </style>
 </head>
 <body class="rb">
 <nav class="rb-bar"><a href="/"><img src="/favicon.svg" alt="">ronishbhatt.com</a><span class="sep">/</span><span>résumé</span><span class="grow"></span><span class="tag">resume</span></nav>
 <main>
-<a class="pdf" href="/resume/Ronish-Bhatt-Resume-2026-12.pdf">PDF ↓</a>
+<a class="pdf" href="/resume/Ronish-Bhatt-Resume-2026-12.pdf?v=2">PDF ↓</a>
 <h1>Ronish Bhatt</h1>
 <p class="sub">AI engineer and software engineer · Toronto, Canada · open to remote</p>
 <p class="links"><a href="https://ronishbhatt.com">ronishbhatt.com</a><a href="https://github.com/sunmoonron">github.com/sunmoonron</a><a href="https://www.linkedin.com/in/ronish-bhatt">linkedin.com/in/ronish-bhatt</a><a href="https://njump.me/ronish@ronishbhatt.com">nostr: ronish@ronishbhatt.com</a></p>
@@ -46,10 +46,10 @@ h1{font-size:1.6rem;margin:0 0 .15rem}h2{font:600 .68rem/1 var(--mono);letter-sp
 <div class="row"><b>AI Automation Engineer (contract)</b><span class="when">Oct 2026 to present</span></div>
 <p class="where">Project Save the World, a nonprofit talk show with about 800 episodes · Toronto, remote</p>
 <ul>
-<li>Sole engineer on the show's production AI pipeline: a Zoom recording goes in, and the transcript, editorial drafts, posters, edited video and the Substack and YouTube posts come out, with human approval at each key step. In use since November 2026, when episode 797 was published through it.</li>
+<li>Sole engineer on the show's production AI pipeline: a Zoom recording goes in, and the transcript, editorial drafts, posters, edited video and the Substack and YouTube posts come out, with human approval at each key step. In use since episode 797 (November 2026).</li>
 <li>Backend: Python on Modal (serverless) with FastAPI, ffmpeg, Whisper speech-to-text, OpenCV face detection and the Claude API for text and vision, plus nine n8n workflows, Airtable, retryable steps and error alerts.</li>
 <li>Shipped the Studio, the web app where volunteer hosts sort recordings, confirm names, make posters, edit the video with an AI chat beside it and approve, with email-link sign-in, roles, undo and an audit log. Substack has no public API, so a browser worker makes the draft; YouTube upload and guest thank-you emails are automated too.</li>
-<li>Ran the client meetings; wrote the host guide and the runbook. Started as a volunteer on the show's n8n and Zapier automations (Dec 2025 to Feb 2026). Built with Claude Code under my direction; I made the design decisions and tested every step.</li>
+<li>Ran the client meetings; wrote the host guide and the runbook. Started as a volunteer on its n8n and Zapier automations (Dec 2025 to Feb 2026). Built with Claude Code under my direction; I tested every step.</li>
 </ul>
 <div class="row"><b>Security Researcher (freelance)</b><span class="when">2018 to present</span></div>
 <ul>
@@ -68,6 +68,24 @@ h1{font-size:1.6rem;margin:0 0 .15rem}h2{font:600 .68rem/1 var(--mono);letter-sp
 <li>Built the Power BI and Excel dashboard for 320+ cyber incidents across regulated institutions, cutting redundant categories by a fifth; an NLP prototype (sentiment and topic modelling) surfaced emerging risks and led to three new controls.</li>
 <li>Automated MISP deployment on Ubuntu, taking setup from three days to three hours.</li>
 </ul>
+<div class="webonly">
+<div class="row"><b>Administrative Assistant (contract)</b><span class="when">Apr to Aug 2025</span></div>
+<p class="where">Non-Resident Nepali Association, Toronto</p>
+<ul>
+<li>Supported the treasurer in preparing the financial statements for the annual general meeting, and handled scheduling and logistics for election-related meetings and deadlines.</li>
+<li>Assisted with Canada Summer Jobs payroll (timesheets, cheque runs) and sent out nationwide mail-outs.</li>
+</ul>
+<div class="row"><b>Gate Attendant (seasonal)</b><span class="when">Aug 2023 to Sep 2025</span></div>
+<p class="where">Canadian National Exhibition, Toronto</p>
+<ul>
+<li>Three seasons at Canada's largest annual fair: managed gate entry for more than 1,000 visitors an hour at peak, resolved guest questions and complaints, and coordinated entry and exit with a team of attendants.</li>
+</ul>
+<div class="row"><b>Data Analyst (summer)</b><span class="when">Jun to Aug 2018</span></div>
+<p class="where">Students Commission of Canada, Toronto</p>
+<ul>
+<li>Helped build a new file-ordering system as part of a team, making retrieval 40 percent faster; transcribed, filed and digitized confidential documents and recordings.</li>
+</ul>
+</div>
 
 <h2>Research</h2>
 <div class="row"><b>Weight-Dictionary Decomposition</b><span class="when">2026, preprint</span></div>
@@ -79,7 +97,11 @@ h1{font-size:1.6rem;margin:0 0 .15rem}h2{font:600 .68rem/1 var(--mono);letter-sp
 <ul>
 <li>Reproduced the collapse of OLMo-1B when one superweight is zeroed (perplexity 17 to 2884) and recovered 93 percent of the damage with a single row patch trained on a laptop CPU (<a href="https://www.lesswrong.com/posts/ifbNtv8QbNBrYFSSv/superweight-damage-repair-in-olmo-1b-utilizing-a-single-row">LessWrong post</a>, <a href="https://github.com/sunmoonron/super-weight-circuit-patching">code</a>).</li>
 <li>Chained student-teacher distillation for 50 generations on MNIST auxiliary logits: generation 50 kept 71.2 percent of the first teacher's above-reference accuracy (<a href="/subliminal_chaining.pdf">paper</a>).</li>
-<li>Algoverse AI Safety Research Fellowship (2026, multi-agent systems and CBRN risk); BlueDot Impact Technical AI Safety certificate (Jan 2026, <a href="https://bluedot.org/certification?id=recwSOJv3rrvehexl">verify</a>); member of Trajectory Labs, Toronto's AI safety co-working space (Dec 2025 to Sep 2026).</li>
+</ul>
+<div class="row"><b>Algoverse AI Safety Research Fellowship: multi-agent LLM systems and CBRN risk</b><span class="when">Jan to Apr 2026</span></div>
+<ul>
+<li>On a three-person team under LLNL mentorship, studied the risk when dangerous knowledge is split across specialised agents. Built the Python evaluation pipeline (single-model baseline, self-refinement, cross-model verifier, hard-gated verifier) on OpenAI, Anthropic, Google, GLM and open models.</li>
+<li>Built a balanced 100-item benchmark from USPTO patent reactions and ran WMDP, FORTRESS and ChemSafetyBench; scored outputs by a consensus of three LLM judges; ran attack-style and defense-style persona studies.</li>
 </ul>
 
 <h2>Selected projects</h2>
@@ -105,7 +127,7 @@ h1{font-size:1.6rem;margin:0 0 .15rem}h2{font:600 .68rem/1 var(--mono);letter-sp
 
 <h2>University projects</h2>
 <ul>
-<li><b>Operating systems in C</b> (2024): a user-level threads library on ucontext, first cooperative and then preemptive, plus virtual memory and a FUSE file system, as course assignments. Earlier that year in Pintos, a teaching kernel, implemented priority donation for kernel locks with nested chains up to eight levels deep (team of two).</li>
+<li><b>Operating systems in C</b> (2024): a user-level threads library on ucontext (cooperative, then preemptive), virtual memory and a FUSE file system as course assignments; in Pintos, a teaching kernel, priority donation for kernel locks (team of two).</li>
 <li><b>pandas</b> (open-source course, 2023, team of seven): wrote the unit tests for two features the team built in a course fork, a latex-math escape mode for Styler (issue #50040) and a combine option for merge (issue #16070).</li>
 <li><b>CollabSeed</b> (web development, 2022, team of three; Vue, NestJS, Prisma, PostgreSQL): a network that matches startups with collaborators. I built the startup view and edit pages with their API endpoints and the invite flow (<a href="https://www.youtube.com/watch?v=-VH3IPHGjoo">demo video</a>).</li>
 <li><b>Growth</b> (software engineering, 2021, team of seven; Django): implemented and integrated multi-party video calls over WebRTC with a Django Channels signalling server, then gave every chat room its own call.</li>
@@ -113,9 +135,18 @@ h1{font-size:1.6rem;margin:0 0 .15rem}h2{font:600 .68rem/1 var(--mono);letter-sp
 <li><b>Network attack demos</b> (computer networks, 2021, team project): four published attacks demonstrated in the Mininet emulator. I set up the team's repo, then ran and recorded the BGP hijack and ARP-spoofing man-in-the-middle demos.</li>
 </ul>
 
-<h2>Education</h2>
+<div class="webonly">
+<h2>Volunteering</h2>
+<ul>
+<li><b>Automation volunteer</b>, Project Save the World (Dec 2025 to Feb 2026): workflow automation with n8n and Zapier for the show, before the contract.</li>
+<li><b>Front desk volunteer</b>, St. James Town Community Corner, Toronto (2016): helped residents book meetings, find resources and fill in government forms; kept the office computers updated and gave residents computer and phone support.</li>
+</ul>
+</div>
+
+<h2>Education and training</h2>
 <div class="row"><b>Honours Bachelor of Science, Computer Science</b><span class="when">2019 to 2025</span></div>
 <p class="where">University of Toronto Scarborough · Specialist in Software Engineering, co-op · University of Toronto Scholar Award</p>
+<ul><li>BlueDot Impact Technical AI Safety certificate (Jan 2026, <a href="https://bluedot.org/certification?id=recwSOJv3rrvehexl">verify</a>); member of Trajectory Labs, Toronto's AI safety co-working space (Dec 2025 to Sep 2026).</li></ul>
 </main>
 
 </body>
