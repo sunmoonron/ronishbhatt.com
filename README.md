@@ -1,6 +1,6 @@
 # ronishbhatt.com
 
-A personal website whose pages are signed Nostr events. The HTML shell is 22 lines; everything else (layout, stylesheet, every block of content) is a kind 30078 event signed by the site key, served from a self-hosted [strfry](https://github.com/hoytech/strfry) relay with public relays as backups, verified in the browser, and assembled on the fly. The content is veiled with NIP-44 using a key that is literally the favicon: the 8 × 8 mosaic encodes 32 bytes, one shade of green per hex digit.
+A personal website whose pages are signed Nostr events. The HTML shell is 40 lines; everything else (layout, stylesheet, every block of content) is a kind 30078 event signed by the site key, served from a self-hosted [strfry](https://github.com/hoytech/strfry) relay with public relays as backups, verified in the browser, and assembled on the fly. The content is veiled with NIP-44 using a key that is literally the favicon: the 8 × 8 mosaic encodes 32 bytes, one shade of green per hex digit.
 
 Also in this repo: **NOSTR ORBIT**, a timechain view of any Nostr profile (`public/projects/`).
 
